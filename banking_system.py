@@ -30,7 +30,7 @@ def deposit(account_number,amount):
     if account_number not in accounts:
         return ("Account not found.")
     if amount<=0:
-        return ("deposit amount must be greater than zero.")
+        return ("Deposit amount must be greater than zero.")
     accounts[account_number]['balance'] += amount
     save_accounts()
     return (f"Deposit successful. New balance: {accounts[account_number]['balance']}")
@@ -44,6 +44,12 @@ def withdraw(account_number,amount):
     accounts[account_number]['balance'] -= amount
     save_accounts()
     return (f"Withdrawal successful. New balance: {accounts[account_number]['balance']}")
+def delete_account(account_number):
+    if account_number not in accounts:
+        return ("Account not found.")
+    del accounts[account_number]
+    save_accounts()
+    return (f"Account {account_number} deleted successfully.")
 def main():
     load_accounts()
     while True:
@@ -52,7 +58,8 @@ def main():
         print("2. View Account Details")
         print("3. Deposit")
         print("4. Withdraw")
-        print("5. Exit")
+        print("5. Delete Account")
+        print("6. Exit")
         choice = input("Enter your choice: ")
         if choice == '1':
             account_number = input("Enter account number: ")
@@ -71,6 +78,9 @@ def main():
             amount = float(input("Enter amount to withdraw: "))
             withdraw(account_number, amount)
         elif choice == '5':
+            account_number = input("Enter account number: ")
+            delete_account(account_number)
+        elif choice == '6':
             print("Exiting the Banking System. Goodbye!")
             exit()
 if __name__ == "__main__":
