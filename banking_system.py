@@ -10,11 +10,12 @@ def load_accounts():
 def save_accounts():
     with open('accounts.json', 'w') as f:
         json.dump(accounts, f, indent=4)
-def create_account(account_number, account_holder, initial_balance):
+def create_account(account_number, account_holder,pin, initial_balance):
     if account_number in accounts:
         return ("Account already exists.")
     accounts[account_number] = {
         'account_holder': account_holder,
+        'account_pin': pin,
         'balance': initial_balance
     }
     save_accounts()
@@ -38,7 +39,7 @@ def withdraw(account_number,amount):
     if account_number not in accounts:
         return ("Account not found.")
     if amount<=0:
-        return ("withdrawal amount must be greater than zero.")
+        return ("Withdrawal amount must be greater than zero.")
     if accounts[account_number]['balance'] < amount:
         return ("Insufficient funds.")
     accounts[account_number]['balance'] -= amount
@@ -64,22 +65,39 @@ def main():
         if choice == '1':
             account_number = input("Enter account number: ")
             account_holder = input("Enter account holder name: ")
+            pin = input("Enter account PIN number: ")
             initial_balance = float(input("Enter initial balance: "))
-            create_account(account_number, account_holder, initial_balance)
+            create_account(account_number, account_holder, pin, initial_balance)
         elif choice == '2':
             account_number = input("Enter account number: ")
-            account_details(account_number)
+            pin = input("Enter account PIN number: ")
+            if account_number in accounts and accounts[account_number]['account_pin'] == pin:
+                account_details(account_number)
+            else:
+                print("Invalid account number or invalid PIN.")
         elif choice == '3':
             account_number = input("Enter account number: ")
-            amount = float(input("Enter amount to deposit: "))
-            deposit(account_number, amount)
+            pin = input("Enter account PIN number: ")
+            if account_number in accounts and accounts[account_number]['account_pin'] == pin:
+                amount = float(input("Enter amount to deposit: "))
+                deposit(account_number, amount)
+            else:
+                print("Invalid account number or invalid PIN.")
         elif choice == '4':
             account_number = input("Enter account number: ")
-            amount = float(input("Enter amount to withdraw: "))
-            withdraw(account_number, amount)
+            pin = input("Enter account PIN number: ")
+            if account_number in accounts and accounts[account_number]['account_pin'] == pin:
+                amount = float(input("Enter amount to withdraw: "))
+                withdraw(account_number, amount)
+            else:
+                print("Invalid account number or invalid PIN.")
         elif choice == '5':
             account_number = input("Enter account number: ")
-            delete_account(account_number)
+            pin = input("Enter account PIN number: ")
+            if account_number in accounts and accounts[account_number]['account_pin'] == pin:
+                delete_account(account_number)
+            else:
+                print("Invalid account number or invalid PIN.")
         elif choice == '6':
             print("Exiting the Banking System. Goodbye!")
             exit()
