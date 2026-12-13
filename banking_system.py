@@ -63,7 +63,7 @@ def main():
         print("6. Exit")
         choice = input("Enter your choice: ")
         if choice == '1':
-            account_number = input("Enter account number: ")
+            account_number = int(input("Enter account number: "))
             account_holder = input("Enter account holder name: ")
             pin = input("Enter account PIN number: ")
             initial_balance = float(input("Enter initial balance: "))
