@@ -51,6 +51,19 @@ def delete_account(account_number):
     del accounts[account_number]
     save_accounts()
     return (f"Account {account_number} deleted successfully.")
+def transfer_funds(from_account, to_account, amount):
+    if from_account not in accounts:
+        return ("Source account not found.")
+    if to_account not in accounts:
+        return ("Destination account not found.")
+    if amount <= 0:
+        return ("Transfer amount must be greater than zero.")
+    if accounts[from_account]['balance'] < amount:
+        return ("Insufficient funds in source account.")
+    accounts[from_account]['balance'] -= amount
+    accounts[to_account]['balance'] += amount
+    save_accounts()
+    return (f"Transfer successful. New balance of {from_account}: {accounts[from_account]['balance']}, New balance of {to_account}: {accounts[to_account]['balance']}")
 def main():
     load_accounts()
     while True:
@@ -60,7 +73,8 @@ def main():
         print("3. Deposit")
         print("4. Withdraw")
         print("5. Delete Account")
-        print("6. Exit")
+        print("6. Transfer Funds")
+        print("7. Exit")
         choice = input("Enter your choice: ")
         if choice == '1':
             account_number = int(input("Enter account number: "))
@@ -99,6 +113,16 @@ def main():
             else:
                 print("Invalid account number or invalid PIN.")
         elif choice == '6':
+            from_account = input("Enter source account number: ")
+            to_account = input("Enter destination account number: ")
+            amount = float(input("Enter amount to transfer: "))
+            pin = input("Enter source account PIN number: ")
+            if from_account in accounts and accounts[from_account]['account_pin'] == pin:
+                transfer_funds(from_account, to_account, amount)
+                print(f"Transfer successful. New balance of {from_account}: {accounts[from_account]['balance']}, New balance of {to_account}: {accounts[to_account]['balance']}")
+            else:
+                print("Invalid source account number or invalid PIN.")
+        elif choice == '7':
             print("Exiting the Banking System. Goodbye!")
             exit()
 if __name__ == "__main__":
